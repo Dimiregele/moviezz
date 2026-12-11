@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cinema liber</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><h1>Cinema liber</h1></header>
+<main>
+  <section id="player" hidden>
+    <button id="back" type="button">← Înapoi</button>
+    <h2 id="ptitle"></h2>
+    <video id="video" controls preload="metadata"></video>
+    <p id="pdesc"></p>
+  </section>
+  <ul id="list" class="films"></ul>
+  <p id="empty" hidden>Nu sunt filme încă.</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
