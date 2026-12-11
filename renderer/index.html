@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema liber</title>
+<link rel="stylesheet" href="host.css">
+</head>
+<body>
+<header>
+  <h1>Cinema liber</h1>
+  <nav>
+    <button id="tab-view" class="tab active" type="button">Vizionează</button>
+    <button id="tab-host" class="tab" type="button">Filmele mele</button>
+  </nav>
+</header>
+
+<main>
+  <p id="msg" role="status" hidden></p>
+
+  <section id="view">
+    <h2>Deschide o adresă .onion</h2>
+    <p class="hint">Lipește adresa primită. Totul trece prin Tor.</p>
+    <form id="view-form">
+      <input id="addr" type="text" placeholder="adresa.onion" autocomplete="off" spellcheck="false" aria-label="Adresa .onion">
+      <button type="submit" class="primary">Deschide</button>
+    </form>
+  </section>
+
+  <section id="host" hidden>
+    <div class="card">
+      <div>
+        <strong id="tor-label">Server oprit</strong>
+        <div id="bar" hidden><div id="bar-fill"></div></div>
+      </div>
+      <button id="toggle" type="button" class="primary">Pornește serverul</button>
+    </div>
+
+    <div id="onion-box" class="card" hidden>
+      <div>
+        <div class="hint">Adresa ta (dă-o celor care vor să vadă filmele)</div>
+        <code id="onion"></code>
+        <div class="hint">Poate dura până la un minut până devine accesibilă. Laptopul trebuie să rămână pornit.</div>
+      </div>
+      <div class="col">
+        <button id="copy" type="button">Copiază</button>
+        <button id="preview" type="button">Previzualizare</button>
+      </div>
+    </div>
+
+    <h2>Adaugă un film</h2>
+    <form id="add-form">
+      <input id="title" type="text" maxlength="200" placeholder="Titlu" aria-label="Titlu">
+      <textarea id="desc" rows="3" maxlength="2000" placeholder="Descriere" aria-label="Descriere"></textarea>
+      <button type="submit" class="primary">Alege fișierul și adaugă</button>
+    </form>
+
+    <h2>Filme (<span id="count">0</span>)</h2>
+    <ul id="films"></ul>
+  </section>
+</main>
+<script src="host.js"></script>
+</body>
+</html>
