@@ -1,0 +1,15 @@
+{
+  "name": "cinema-liber",
+  "version": "0.1.0",
+  "description": "Filme pe un server propriu .onion, cu aplicație desktop.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "serve": "node src/cli.js serve"
+  },
+  "devDependencies": {
+    "electron": "latest"
+  }
+}
